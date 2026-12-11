@@ -116,7 +116,7 @@ export const fileHashes: Record<string, string> = {
   '/tex/further-maths/core-pure/misc-pure/ms/_QBT___MS__Roots_of_Polynomials.pdf': '23ff71e4',
   '/tex/further-maths/core-pure/misc-pure/ms/_QBT___MS__Series___Method_of_Differences.pdf': '91e7f668',
   '/tex/further-maths/core-pure/misc-pure/ms/_QBT___MS__Standard_Summations.pdf': '061590db',
-  '/tex/further-maths/core-pure/misc-pure/notes/_Notes__Odd_and_Even_Functions.pdf': '672799fd',
+  '/tex/further-maths/core-pure/misc-pure/notes/_Notes__Odd_and_Even_Functions.pdf': 'a944c4ed',
   '/tex/further-maths/core-pure/misc-pure/qbt/_QBT__Algebraic_and_Modulus_Inequalities.pdf': '41f59a62',
   '/tex/further-maths/core-pure/misc-pure/qbt/_QBT__Hyperbolic_Functions.pdf': '2d12146e',
   '/tex/further-maths/core-pure/misc-pure/qbt/_QBT__Rational_Functions.pdf': '2616ee41',
