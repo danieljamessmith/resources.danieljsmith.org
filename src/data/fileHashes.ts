@@ -70,7 +70,7 @@ export const fileHashes: Record<string, string> = {
   '/tex/further-maths/core-pure/further-calculus/ms/_QBT___MS__Surface_Area_of_Revolution.pdf': '8cf43d80',
   '/tex/further-maths/core-pure/further-calculus/ms/_QBT___MS__The_Weierstrass_Substitution.pdf': 'b4cfe3bd',
   '/tex/further-maths/core-pure/further-calculus/ms/_QBT___MS__Volumes_of_Revolution.pdf': '0b734f77',
-  '/tex/further-maths/core-pure/further-calculus/notes/_Notes__Tabular_Method_for_IBP.pdf': 'be07a868',
+  '/tex/further-maths/core-pure/further-calculus/notes/_Notes__Tabular_Method_for_IBP.pdf': 'b11c845d',
   '/tex/further-maths/core-pure/further-calculus/qbt/_QBT__Arc_Length.pdf': 'f3e7b1c2',
   '/tex/further-maths/core-pure/further-calculus/qbt/_QBT__Improper_Integrals_and_Mean_Values.pdf': '1c824303',
   '/tex/further-maths/core-pure/further-calculus/qbt/_QBT__Integration_by_Parts__FM_Level_.pdf': 'c0cce723',
