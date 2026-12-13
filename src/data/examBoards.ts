@@ -18,13 +18,17 @@ export const EXAM_BOARD_IDS = [
   'edexcel-fp1',
   'edexcel-fp2',
   'ocr-mei-extra-pure',
+  'edexcel-fs1',
+  'edexcel-fs2',
+  'ocr-mei-statistics-minor',
+  'ocr-mei-statistics-major',
 ] as const;
 
 /** UK/international exam board or module filters for A-level Further Maths. */
 export type ExamBoard = (typeof EXAM_BOARD_IDS)[number];
 
 /** A strand's key in `exam-boards.json`: its folder under `public/tex/further-maths/`. */
-export type BoardStrandKey = 'core-pure' | 'further-mechanics' | 'optional-pure';
+export type BoardStrandKey = 'core-pure' | 'further-mechanics' | 'optional-pure' | 'further-statistics';
 
 interface CodeName {
   code: string;
@@ -50,13 +54,14 @@ export interface ExamBoardEntry {
   label: string;
   /**
    * The code the strand shows: its qualification's in Core Pure, its paper's in
-   * Further Mechanics and Optional Pure.
+   * Further Mechanics, Optional Pure and Further Statistics.
    */
   code: string;
   /**
    * The breadcrumb the filter status line shows for the chosen board: the
    * awarding body, then the qualification (Core Pure) or the paper, whose
-   * code already names the qualification (Further Mechanics, Optional Pure).
+   * code already names the qualification (Further Mechanics, Optional Pure,
+   * Further Statistics).
    */
   crumbs: string[];
 }
@@ -110,6 +115,6 @@ export function boardsLine(boards: readonly { id: string; label: string }[]): st
 
 /** Every board id `exam-boards.json` lists, in any strand. */
 export function examBoardJsonIds(): string[] {
-  const keys: BoardStrandKey[] = ['core-pure', 'further-mechanics', 'optional-pure'];
+  const keys: BoardStrandKey[] = ['core-pure', 'further-mechanics', 'optional-pure', 'further-statistics'];
   return [...new Set(keys.flatMap((k) => strandRecord(k).boards.map((b) => b.id)))];
 }

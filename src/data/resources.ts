@@ -15,6 +15,9 @@ export const FM_MECH_EXAM_BOARDS: ExamBoardEntry[] = boardsForStrand('further-me
 /** Optional Pure's exam boards (papers), from `exam-boards.json`. */
 export const FM_OP_EXAM_BOARDS: ExamBoardEntry[] = boardsForStrand('optional-pure');
 
+/** Further Statistics' exam boards (papers), from `exam-boards.json`. */
+export const FM_STATS_EXAM_BOARDS: ExamBoardEntry[] = boardsForStrand('further-statistics');
+
 export interface Resource {
   id: string;
   title: string;
@@ -82,6 +85,7 @@ const questionCounts: Record<string, number> = counts;
 export const FM_CP = 'FM - Core Pure';
 export const FM_MECH = 'FM - Further Mechanics';
 export const FM_OP = 'FM - Optional Pure';
+export const FM_STATS = 'FM - Further Statistics';
 export const FM_PREFIX = 'FM - ';
 
 /**
@@ -333,18 +337,22 @@ export function boardsToDataAttributeValue(boards: ExamBoard[] | undefined): str
 }
 
 export function getExamBoardLabel(id: ExamBoard): string {
-  return [...EXAM_BOARDS, ...FM_MECH_EXAM_BOARDS, ...FM_OP_EXAM_BOARDS].find((b) => b.id === id)?.label ?? id;
+  return [...EXAM_BOARDS, ...FM_MECH_EXAM_BOARDS, ...FM_OP_EXAM_BOARDS, ...FM_STATS_EXAM_BOARDS].find((b) => b.id === id)
+    ?.label ?? id;
 }
+
+/** OCR MEI Minor and Major pairs: a pack on both shows the Minor's pill only. */
+const MEI_MINOR_MAJOR: [ExamBoard, ExamBoard][] = [
+  ['ocr-mei-mechanics-minor', 'ocr-mei-mechanics-major'],
+  ['ocr-mei-statistics-minor', 'ocr-mei-statistics-major'],
+];
 
 export function getDisplayExamBoards(boards: ExamBoard[] | undefined): ExamBoard[] | undefined {
   if (!boards) return undefined;
-  if (
-    boards.includes('ocr-mei-mechanics-major') &&
-    boards.includes('ocr-mei-mechanics-minor')
-  ) {
-    return boards.filter((bid) => bid !== 'ocr-mei-mechanics-major');
-  }
-  return boards;
+  const hidden = MEI_MINOR_MAJOR.filter(([minor, major]) => boards.includes(minor) && boards.includes(major)).map(
+    ([, major]) => major,
+  );
+  return hidden.length ? boards.filter((bid) => !hidden.includes(bid)) : boards;
 }
 
 export function getResourcesByCategory(category: string): Resource[] {

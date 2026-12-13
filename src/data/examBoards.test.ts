@@ -21,6 +21,21 @@ describe('exam-boards.json', () => {
     });
   });
 
+  it('gives Further Statistics paper codes', () => {
+    expect(boardsForStrand('further-statistics').find((b) => b.id === 'edexcel-fs1')).toEqual({
+      id: 'edexcel-fs1',
+      label: 'Edexcel FS1',
+      code: '9FM0/3B',
+      crumbs: ['Pearson Edexcel', '9FM0/3B Further Statistics 1'],
+    });
+    expect(boardsForStrand('further-statistics').find((b) => b.id === 'ocr-mei-statistics-major')).toEqual({
+      id: 'ocr-mei-statistics-major',
+      label: 'OCR MEI Stats Major',
+      code: 'Y422',
+      crumbs: ['OCR', 'Y422 Statistics Major'],
+    });
+  });
+
   it('gives Optional Pure its four boards, in menu order, with paper codes', () => {
     expect(boardsForStrand('optional-pure')).toEqual([
       {

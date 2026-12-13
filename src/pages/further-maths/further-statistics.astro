@@ -1,0 +1,13 @@
+---
+import StrandPage from '~/components/StrandPage.astro';
+import { FM_STATS } from '~/data/resources';
+import { getStrand } from '~/data/topics';
+
+const strand = getStrand(FM_STATS)!;
+---
+
+<StrandPage
+  strand={strand}
+  title="Further Statistics Exam-Style Questions by Topic"
+  description="Free exam-style A-level Further Statistics questions by topic: discrete and continuous distributions, hypothesis tests, chi-squared tests and more, with worked solutions and mark schemes."
+/>
