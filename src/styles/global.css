@@ -334,10 +334,17 @@ a { text-underline-offset: .2em; }
   .tmua-row { align-items: flex-start; flex-direction: column; gap: 10px; }
   .tmua-row-actions { justify-content: flex-start; }
   .tmua-row-action { min-height: 44px; display: inline-flex; align-items: center; }
-  /* A set's name sits above its papers, each paper on one line. */
+  /* A set's name sits above its papers; each paper is a TMUA row, its name
+     over its links, since a name and three links don't fit one line. */
   .esat-set { grid-template-columns: minmax(0, 1fr); }
   .esat-set-name { padding: 14px 8px 0; }
-  .esat-set .tmua-row { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 8px; }
+  .esat-set .tmua-row { gap: 0; padding: 12px 8px 2px; }
+}
+/* The narrowest phones: View paper | Answer key | Worked solutions still fit
+   one line at 320px in the strand pages' 13px. */
+@media (max-width: 359px) {
+  .tmua-row-actions { column-gap: 14px; }
+  .tmua-row .document-link { font-size: 13px; }
 }
 
 /* ---------- Document viewer ---------- */
@@ -410,6 +417,13 @@ a { text-underline-offset: .2em; }
 #viewer-container:fullscreen .viewer-exit-fs:hover, #viewer-container:fullscreen .viewer-exit-fs:focus-visible { opacity: 1; }
 @media (max-width: 767px) {
   .mobile-document-actions a { min-height: 44px; }
+  /* The row under "Open PDF": labels centred, and on the narrowest phones
+     tighter gaps keep "Mark scheme" on one line. */
+  .mobile-document-row > a { display: inline-flex; align-items: center; justify-content: center; }
+}
+@media (max-width: 359px) {
+  .mobile-document-row { gap: 8px; }
+  .mobile-document-row > a { padding-inline: 0; font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

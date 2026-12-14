@@ -64,7 +64,15 @@ const topicHref = getStrandHrefForResource(resource);
 const breadcrumb =
   baseBreadcrumb.mode === 'fm' && topicHref ? { ...baseBreadcrumb, sectionHref: topicHref } : baseBreadcrumb;
 // An admissions test paper's description stays in search metadata only; on the page it repeats the contents list below.
-const displayDescription = test ? '' : getResourceDisplayDescription(resource);
+// The phone page names the document instead, since a paper, its answer key and its solutions share one title.
+const testKinds: Partial<Record<NonNullable<typeof resource.type>, string>> = {
+  questions: 'Practice paper',
+  answers: 'Answer key',
+  solutions: 'Worked solutions',
+};
+const displayDescription = test
+  ? ((resource.type && testKinds[resource.type]) ?? '')
+  : getResourceDisplayDescription(resource);
 const contents = resourceContents[resource.id];
 type ResourceType = NonNullable<typeof resource.type>;
 const resourceKinds: Partial<Record<ResourceType, string>> = {
@@ -365,7 +373,7 @@ const splitTitle = 'Show two documents side by side';
             Open PDF
           </a>
 
-          <div class="flex gap-3">
+          <div class="mobile-document-row flex gap-3">
             <a
               href={resource.file}
               download={resource.downloadName}
